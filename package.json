@@ -1,0 +1,31 @@
+{
+  "name": "devin-internal-platform",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "test:runtime": "esbuild runtime-test.tsx --bundle --platform=node --format=cjs --outfile=node_modules/.cache/runtime-test.cjs --log-level=warning && node node_modules/.cache/runtime-test.cjs",
+    "test:store": "esbuild store-test.tsx --bundle --platform=node --format=cjs --outfile=node_modules/.cache/store-test.cjs --log-level=warning && node node_modules/.cache/store-test.cjs",
+    "test": "npm run test:runtime && npm run test:store && npm run test:responder",
+    "test:responder": "esbuild responder-test.tsx --bundle --platform=node --format=cjs --outfile=node_modules/.cache/responder-test.cjs --log-level=warning && node node_modules/.cache/responder-test.cjs"
+  },
+  "dependencies": {
+    "lucide-react": "^0.263.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "sucrase": "^3.35.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "typescript": "~5.6.2",
+    "vite": "^6.0.5"
+  }
+}
